@@ -18,11 +18,11 @@ WHERE salary = (SELECT MAX(salary) FROM employee_salary ) ;
 -- Multi row query  
 
 SELECT * FROM employee_demographics 
-WHERE employee_id  IN (
-             SELECT employee_id 
+WHERE  employee_id  IN (
+             SELECT  employee_id 
              FROM employee_salary
              WHERE dept_id = 1);
-             
+               
 
 
 
@@ -31,17 +31,17 @@ WHERE employee_id  IN (
 
 -- Another example 
 SELECT * FROM employee_demographics 
-WHERE age < (SELECT AVG(age) From employee_demographics );
+WHERE age > (SELECT AVG(age) From employee_demographics );
 
 
 SELECT  gender , AVG(age) , MAX(age) , COUNT(age) , MIN(age) 
 FROM employee_demographics 
 GROUP BY gender ;
+
  
  
  
- 
-SELECT   AVG(max_age)
+SELECT   AVG(min_age)
 FROM
 (SELECT gender , AVG(age) as avg_age , MAX(age) as max_age , COUNT(age) as count_age , MIN(age) as min_age    
 FROM employee_demographics                                         
